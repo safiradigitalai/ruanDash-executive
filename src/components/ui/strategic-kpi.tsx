@@ -64,10 +64,10 @@ export function StrategyKPI({
           
           {/* Main Metric - Enhanced */}
           <div className="space-y-2">
-            <div className="metric-primary text-4xl tracking-tight shimmer-effect">
+            <div className="metric-primary text-4xl tracking-tight shimmer-effect text-yellow-400">
               {value}
             </div>
-            <div className="w-12 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full" />
+            <div className="w-12 h-1 bg-gradient-to-r from-yellow-400 to-amber-500 rounded-full shadow-sm shadow-yellow-400/30" />
           </div>
           
           {/* Strategic Context */}
