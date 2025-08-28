@@ -1,0 +1,289 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 255 255 255;
+    --foreground: 15 23 42;
+    --card: 255 255 255;
+    --card-foreground: 15 23 42;
+    --popover: 255 255 255;
+    --popover-foreground: 15 23 42;
+    --primary: 99 102 241;
+    --primary-foreground: 255 255 255;
+    --secondary: 248 250 252;
+    --secondary-foreground: 15 23 42;
+    --muted: 248 250 252;
+    --muted-foreground: 100 116 139;
+    --accent: 248 250 252;
+    --accent-foreground: 15 23 42;
+    --destructive: 220 38 38;
+    --destructive-foreground: 255 255 255;
+    --border: 226 232 240;
+    --input: 226 232 240;
+    --ring: 15 23 42;
+    --chart-1: 99 102 241;
+    --chart-2: 16 185 129;
+    --chart-3: 245 158 11;
+    --chart-4: 168 85 247;
+    --chart-5: 236 72 153;
+    --accent-1: 59 130 246;
+    --accent-2: 34 197 94;
+    --accent-3: 251 146 60;
+    --accent-4: 139 92 246;
+    --accent-5: 244 63 94;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 15 23 42;
+    --foreground: 248 250 252;
+    --card: 15 23 42;
+    --card-foreground: 248 250 252;
+    --popover: 15 23 42;
+    --popover-foreground: 248 250 252;
+    --primary: 248 250 252;
+    --primary-foreground: 15 23 42;
+    --secondary: 30 41 59;
+    --secondary-foreground: 248 250 252;
+    --muted: 30 41 59;
+    --muted-foreground: 148 163 184;
+    --accent: 30 41 59;
+    --accent-foreground: 248 250 252;
+    --destructive: 239 68 68;
+    --destructive-foreground: 248 250 252;
+    --border: 30 41 59;
+    --input: 30 41 59;
+    --ring: 212 212 216;
+    --chart-1: 96 165 250;
+    --chart-2: 52 211 153;
+    --chart-3: 251 191 36;
+    --chart-4: 196 125 255;
+    --chart-5: 244 114 182;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Executive Typography System - Magazine Edition */
+  .executive-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: #0f172a;
+    text-rendering: optimizeLegibility;
+  }
+  
+  .executive-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: #334155;
+  }
+  
+  /* Editorial Headers - Responsive */
+  .editorial-header {
+    text-align: center;
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  
+  @media (min-width: 640px) {
+    .editorial-header {
+      padding: 0 1.5rem;
+    }
+  }
+  
+  .editorial-divider {
+    width: 4rem;
+    height: 2px;
+    background: linear-gradient(90deg, #0f172a 0%, #64748b 50%, #0f172a 100%);
+    margin: 0 auto 2rem;
+  }
+  
+  .metric-primary {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-feature-settings: 'tnum' 1;
+  }
+  
+  .metric-secondary {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    font-feature-settings: 'tnum' 1;
+  }
+  
+  .insight-text {
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+    color: #64748b;
+  }
+  
+  /* Executive Background */
+  .executive-bg {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  }
+  
+  /* Strategic Cards - Magazine Style */
+  .strategic-card {
+    background: #ffffff;
+    border: 1px solid #f1f5f9;
+    box-shadow: 
+      0 1px 2px rgba(15, 23, 42, 0.06),
+      0 2px 4px rgba(15, 23, 42, 0.04);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 12px;
+  }
+  
+  .strategic-card:hover {
+    border-color: #e2e8f0;
+    box-shadow: 
+      0 8px 25px rgba(15, 23, 42, 0.12),
+      0 4px 10px rgba(15, 23, 42, 0.06);
+    transform: translateY(-2px);
+  }
+  
+  /* Magazine Card Variant */
+  .magazine-card {
+    background: linear-gradient(135deg, #ffffff 0%, #fefefe 100%);
+    border: 1px solid #f8fafc;
+    box-shadow: 
+      0 2px 8px rgba(15, 23, 42, 0.08),
+      0 1px 4px rgba(15, 23, 42, 0.04);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .magazine-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.3), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .magazine-card:hover::before {
+    opacity: 1;
+  }
+  
+  .magazine-card:hover {
+    border-color: #e2e8f0;
+    box-shadow: 
+      0 12px 32px rgba(15, 23, 42, 0.15),
+      0 4px 16px rgba(15, 23, 42, 0.08);
+    transform: translateY(-3px);
+  }
+  
+  /* KPI Highlights */
+  .kpi-positive {
+    color: #059669;
+    background: #d1fae5;
+  }
+  
+  .kpi-negative {
+    color: #dc2626;
+    background: #fee2e2;
+  }
+  
+  .kpi-neutral {
+    color: #7c3aed;
+    background: #ede9fe;
+  }
+  
+  /* Strategic Insights */
+  .strategic-insight {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    border-left: 4px solid #0ea5e9;
+  }
+  
+  .critical-insight {
+    background: linear-gradient(135deg, #fef7cd 0%, #fef3c7 100%);
+    border-left: 4px solid #f59e0b;
+  }
+  
+  /* Magazine Animations */
+  .shimmer-effect {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .shimmer-effect::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(99, 102, 241, 0.1),
+      transparent
+    );
+    animation: shimmer 3s infinite;
+  }
+  
+  @keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+  }
+  
+  /* Fade in animations */
+  .fade-in {
+    opacity: 0;
+    animation: fadeIn 0.8s ease-out forwards;
+  }
+  
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Metric highlight */
+  .metric-highlight {
+    animation: metricPulse 2s ease-in-out infinite;
+  }
+  
+  @keyframes metricPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+  }
+}
